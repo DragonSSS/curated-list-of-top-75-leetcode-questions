@@ -105,4 +105,25 @@ public class MergeIntervals {
         }
         return res;
     }
+
+    public int[][] merge_5r(int[][] intervals) {
+        List<int[]> list = new ArrayList<>();
+        Arrays.sort(intervals, (a, b) -> a[0] - b[0]);
+        int[] insert = intervals[0];
+        for(int[] interval : intervals) {
+            if (insert[1] < interval[0]) {
+                list.add(insert);
+                insert = interval;
+            } else {
+                insert[0] = Math.min(insert[0], interval[0]);
+                insert[1] = Math.max(insert[1], interval[1]);
+            }
+        }
+        list.add(insert);
+        int[][] res = new int[list.size()][2];
+        for(int i = 0; i < list.size(); i++) {
+            res[i] = list.get(i);
+        }
+        return res;
+    }
 }
